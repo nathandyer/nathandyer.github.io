@@ -8,6 +8,10 @@
 	--preferred-sans-serif-font: 'Inter', sans-serif;
 }
 
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
 a {
 	color: var(--dark-color);
 	text-decoration: none;
@@ -36,15 +40,14 @@ body {
 
 /* Everything, no matter the layout, uses the .content class which excludes header/footer */
 .content {
-	max-width: 800px;
+	max-width: 850px;
 	margin: 0 auto;
-	padding: 2rem;
+	padding: 1rem 1.5rem;
 	flex: 1 0 auto;
 	line-height: 1.5;
 	margin-bottom: 12px;
 	font-size: 22px;
 	font-family: var(--preferred-serif-font);
-	padding: 12px;
 }
 
 .content img {
@@ -67,22 +70,18 @@ h1, h2, h3, h4 {
 .topnav {
   display: flex;
   justify-content: center;
-	background-color: var(--dark-color);
-	color: var(--light-color);
-	line-height: 60px;
-	margin: 0;
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  line-height: 60px;
+  margin: 0;
+  overflow: hidden;
 }
 
-.topnav a, footer a{
+.topnav a, footer a {
 	color: var(--light-color);
 	font-family: var(--preferred-serif-font);
 	font-size: 20px;
 	vertical-align: middle;
-}
-
-.topnav {
-  background-color: var(--dark-color);
-  overflow: hidden;
 }
 
 .topnav a {
@@ -107,27 +106,28 @@ h1, h2, h3, h4 {
 }
 
 .topnav a.active {
-  background-color: var(--dark-color);;
-  color: var(--light-color);;
+  background-color: var(--dark-color);
+  color: var(--light-color);
 }
 
 .topnav .icon {
   display: none;
 }
 
-@media screen and (max-width: 800px) {
-  .topnav a:not(:first-child) {display: none;}
+@media screen and (max-width: 1000px) {
+  .topnav {
+    display: block;
+  }
+  .topnav a:not(:first-child) {
+    display: none;
+  }
   .topnav a.icon {
     float: right;
     display: block;
   }
-}
-
-@media screen and (max-width: 800px) {
-  .topnav {
-    display: block;
+  .topnav.responsive {
+    position: relative;
   }
-  .topnav.responsive {position: relative;}
   .topnav.responsive .icon {
     position: absolute;
     right: 0;
