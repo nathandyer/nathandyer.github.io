@@ -8,6 +8,7 @@
 	--preferred-sans-serif-font: 'Inter', sans-serif;
 }
 
+
 *, *::before, *::after {
 	box-sizing: border-box;
 }
@@ -85,6 +86,7 @@ h1, h2, h3, h4 {
 }
 
 .topnav a {
+  box-sizing: content-box;
   float: left;
   display: block;
   text-align: center;
